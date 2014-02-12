@@ -18,13 +18,13 @@ No, since we don't have your private key. It may sometimes be relayed through ou
 
 Just as with any other network connection, it depends on the network. Private networks can be thought of like LANs or password-protected WiFi networks. Public networks are like really big coffee shops where anyone can sit down and connect. You shouldn't trust either completely, but you should trust public networks less.
 
-If you join public networks, we recommend that you take special care to make sure nothing is shared (without authentication) that you don't want others to see. Things to look for include directories that are shared with "guest" access (no user/password required), iTunes or other music player shares, iPhoto or other photo apps that might support LAN sharing, chat programs, and editors that support LAN collaboration. Make sure these sharing features are restricted or turned off unless you want people to freely browse your data. Finally, do not use passwords like "password" or "12345" to protect these things.
+If you join public networks, we recommend that you take special care to make sure nothing is shared (without authentication) that you don't want others to see. Things to look for include directories that are shared with "guest" access (no user/password required), iTunes or other music player shares, iPhoto or other photo apps that might support LAN sharing, chat programs, and editors that support LAN collaboration. Make sure these sharing features are restricted or turned off unless you want people to freely access them. Don't secure things with easy passwords.
 
-Wide-open shared directories that allow anyone to _write_ files are particularly hazardous since someone could drop a trojan or virus on your system where you might execute it without examining it closely.
+Wide-open shared directories that allow anyone to _write_ files are particularly hazardous since someone could deposit a malicious executable file there. Then you might run it without realizing where it came from.
 
 Make sure your operating system is fully up to date and all security patches are applied. In most cases this can be accomplished by turning on automatic updates.
 
-Nothing above is unique to ZeroTier One. If public networks are like virtual coffee shops, then real coffee shops are like... real ones.
+All that advice is more or less universal. If ZeroTier One public networks are like virtual coffee shops, then real coffee shops are like... real ones. You should not trust those networks either.
 
 ### Where is my private key stored?
 
@@ -36,9 +36,7 @@ This key defines your identity on the network, so be careful not to store it som
 
 Very, but not absolutely impossible. Since it's not impossible, we do not recommend that you use a node's ZeroTier One address (or its virtual IP, etc.) _alone_ as a method of secure authentication. The good news is that there are many things that do their own much more secure authentication and you probably already use them: SSH, SFTP, TLS/SSL, and so on.
 
-Using network addresses as lone security credentials for authentication is _always_ considered a bad idea no matter what kind of network you are on. It's actually a lot harder to impersonate a node on a ZeroTier One network than it is on a regular LAN or on the open Internet.
-
-For the geeks, here's the answer in more detail: A 40-bit address is derived from your public/private key pair. A person would need to generate an average of about 2^40/2 or 549,755,813,888 public/private key pairs to have a good chance of hitting another one that yielded the same address. To make this even harder, we use a computationally expensive and cryptographically strong algorithm to do this derivation, which makes it very computationally expensive to perform all those 549 billion trials. Then, once they've generated an identity whose address collides with yours, they'd have to convince our supernodes to accept it over the one we already have on file. Addresses are first-come-first-claim, so they'd have to break into our servers to do that.
+Using network addresses as lone security credentials for authentication is _always_ considered a bad idea no matter what kind of network you are on. It's actually a lot harder to impersonate an address on a ZeroTier One network than it is on a regular LAN or on the open Internet.
 
 ## Part 2: Really Geeky Technical Stuff
 
@@ -48,6 +46,20 @@ Cryptographic key exchange is performed using [Curve25519](http://cr.yp.to/ecdh.
 
 Another DJB algorithm is used for actual data encryption: [Salsa20](http://en.wikipedia.org/wiki/Salsa20). ZeroTier One uses it in 12-round reduced-round mode, which is faster than a full 20 rounds and is [still considered very secure](http://en.wikipedia.org/wiki/Salsa20#Cryptanalysis) according to the current state of the art in cryptanalysis. The cipher is used in an authenticated mode with a proper [encrypt-then-MAC](http://tonyarcieri.com/all-the-crypto-code-youve-ever-written-is-probably-broken) construction. MAC is performed using [Poly1305](http://cr.yp.to/mac.html) minus AES. Instead of AES, the first 32 bytes of the Salsa20 key stream are used to generate a unique MAC key for each packet. This construction was borrowed from the [NaCl](http://nacl.cr.yp.to) cryptography library where it goes by the name of "crypto_secretbox_xsalsa20poly1305."
 
-### Why not use the ChaCha variant of Salsa20?
+### Why not use the faster/newer ChaCha variant of Salsa20?
 
 Salsa20 has received more direct cryptanalysis, so I decided to use that. The performance difference is almost undetectable in my testing on modern chips (e.g. Intel Core i5).
+
+### Why not use AES?
+
+AES is perfectly fine, but several features of Salsa20 made it attractive. The most attractive feature is the trivial key setup time. AES requires an expensive computation to "unpack" a key, while for Salsa20 it's almost free. Keys are juggled a lot, so this improves performance and reduces memory use. The other major attractive feature is the simplicity and easy code portability of the implementation.
+
+### Why not use _<insert other more commonly used crypto library>_?
+
+I wanted to ruthlessly avoid outside library dependencies, since this makes it easier to port and package the code. There are some future plans that benefit from this, like embedded and mobile applications.
+
+Crypto libraries are notoriously bad for having weird home-grown build systems, weird coding standards, and other characteristics that makes them irritating to port even to Windows let alone to other more obscure things. I cannot for the life of me understand what's wrong with using standard build systems, stdint.h/inttypes.h, standard SSE compiler intrinsics, etc., but evidently cryptographers have their reasons. I'm just not sure what they are.
+
+### More detail on "how hard is it to duplicate a ZeroTier One address?"
+
+A 40-bit address is derived from your public/private key pair. A person would need to generate an average of about 2^40/2 or 549,755,813,888 public/private key pairs to have a good chance of hitting another one that yielded the same address. To make this even harder, we use a computationally expensive and cryptographically strong algorithm to do this derivation, which makes it very computationally expensive to perform all those 549 billion trials. Then, once they've generated an identity whose address collides with yours, they'd have to convince our supernodes to accept it over the one we already have on file. Addresses are first-come-first-claim, so they'd have to break into our servers to do that.
