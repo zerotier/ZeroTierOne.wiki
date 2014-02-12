@@ -8,7 +8,7 @@ The cryptographic building blocks used by ZeroTier One have been the subject of 
 
 (In addition, certain more advanced cryptosystem features such as [forward secrecy](http://en.wikipedia.org/wiki/Forward_secrecy) have been intentionally omitted from ZeroTier One's design in favor of simplicity and performance.)
 
-So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans or pictures of dead extraterrestrials. Luckily it's easy enough to use SSH, SFTP, SSL/TLS, or another older and better-studied protocol to add another layer of security overtop. Encryption is fast, so adding another layer won't have much impact on performance unless you're on a very slow computer.
+So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans, databases full of customer credit card numbers, or pictures of dead extraterrestrials. Luckily it's easy enough to use other older and better scrutinized secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it.
 
 Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_ a lot.
 
