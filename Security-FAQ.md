@@ -1,8 +1,8 @@
-# Common Questions
+## Common Questions
 
-# Deep Geeky Technical Stuff
+## Really Geeky Technical Stuff
 
-## What algorithms does ZeroTier One use and how does it use them?
+### What algorithms does ZeroTier One use and how does it use them?
 
 Cryptographic key exchange is performed using [Curve25519](http://cr.yp.to/ecdh.html), a 256-bit elliptic curve key agreement algorithm. Digital signatures use its relative, [ed25519](http://ed25519.cr.yp.to). Both of these were designed by [D. J. Bernstein](http://cr.yp.to/djb.html) and are well regarded within the crypto community, but are not NIST standardized. They were chosen due to their security, speed, and the simplicity and portability of their hardware implementations.
 
