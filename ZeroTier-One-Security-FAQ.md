@@ -18,7 +18,7 @@ No, since we don't have your private key. It may sometimes be relayed through ou
 
 Just as with any other network connection, it depends on the network. Private networks can be thought of like LANs or password-protected WiFi networks. Public networks are like really big coffee shops where anyone can sit down and connect. You shouldn't trust either completely, but you should trust public networks less.
 
-If you join public networks, we recommend that you take special care to make sure nothing is shared (without authentication) that you don't want others to see. Things to look for include directories that are shared with "guest" access (no user/password required), iTunes or other music player shares, iPhoto or other photo apps that might support LAN sharing, chat programs, and editors that support LAN collaboration. Make sure these sharing features are restricted or turned off unless you want people to freely browse your data.
+If you join public networks, we recommend that you take special care to make sure nothing is shared (without authentication) that you don't want others to see. Things to look for include directories that are shared with "guest" access (no user/password required), iTunes or other music player shares, iPhoto or other photo apps that might support LAN sharing, chat programs, and editors that support LAN collaboration. Make sure these sharing features are restricted or turned off unless you want people to freely browse your data. Finally, do not use passwords like "password" or "12345" to protect these things.
 
 Wide-open shared directories that allow anyone to _write_ files are particularly hazardous since someone could drop a trojan or virus on your system where you might execute it without examining it closely.
 
