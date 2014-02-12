@@ -1,14 +1,20 @@
 ### How secure is this thing?
 
-Unicast traffic -- traffic from one computer directly to another -- is encrypted using 256-bit encryption end to end. Multicast traffic such as service broadcasts is also encrypted but is forwarded along to many nodes, which of course is the intent of multicast to begin with.
+Like most secure protocols, all traffic is encrypted from source to destination using strong encryption and is authenticated via public key cryptography.
 
 The algorithms used by ZeroTier One are themselves very strong and have been the subject of quite a bit of professional cryptanalysis, but ZeroTier One itself is a new network protocol implemented by a new code base. It hasn't been subjected to the same level of scrutiny (yet). Most cryptosystems are broken not by direct attacks against ciphers but by indirect attacks against implementations, so you should not trust ZeroTier One _absolutely_.
 
-It all boils down to how paranoid you are. ZeroTier One's encryption and authentication gives you one layer of security. If you are really concerned, add more. (In security this is called defense in depth.) There are many encrypting protocols available that have been more thoroughly studied: SSH, SSL/TLS, etc. Use those.
+So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans or pictures of dead extraterrestrials. Luckily it's easy enough to use SSH, SFTP, SSL/TLS, or another older and better-studied protocol to add another layer of security.
 
-### Can you read the traffic I send over the network?
+### Can you (meaning ZeroTier One LLC) read my traffic?
 
 No, since we don't have your private key. It may sometimes be relayed through our servers (only before a P2P link is made or if one cannot be established) but all we can see is _that_ you are communicating and a little bit of information like packet sizes. Packet content just looks like encrypted gobbledegook to us or anyone else monitoring your connection.
+
+### Where is my private key stored?
+
+Your private key is stored in a file called _identity.secret_, which is located in ZeroTier One's system-wide data directory. Where this is saved varies by operating system.
+
+This key defines your identity on the network, so be careful not to store it somewhere insecure. If someone steals it they can impersonate your computer on any virtual network you're a member of, as well as decrypt your traffic.
 
 ### You say duplicating ZeroTier addresses or impersonating nodes is extremely difficult. How difficult is it?
 
