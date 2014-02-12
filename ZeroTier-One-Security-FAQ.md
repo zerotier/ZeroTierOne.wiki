@@ -1,4 +1,10 @@
-### How secure is my traffic?
+### How secure is this thing?
+
+Unicast traffic -- traffic from one computer directly to another -- is encrypted using 256-bit encryption end to end. Multicast traffic such as service broadcasts is also encrypted but is forwarded along to many nodes, which of course is the intent of multicast to begin with.
+
+The algorithms used by ZeroTier One are themselves very strong and have been the subject of quite a bit of professional cryptanalysis, but ZeroTier One itself is a new network protocol implemented by a new code base. It hasn't been subjected to the same level of scrutiny (yet). Most cryptosystems are broken not by direct attacks against ciphers but by indirect attacks against implementations, so you should not trust ZeroTier One _absolutely_.
+
+It all boils down to how paranoid you are. ZeroTier One's encryption and authentication gives you one layer of security. If you are really concerned, add more. (In security this is called defense in depth.) There are many encrypting protocols available that have been more thoroughly studied: SSH, SSL/TLS, etc. Use those.
 
 ### Can you read the traffic I send over the network?
 
