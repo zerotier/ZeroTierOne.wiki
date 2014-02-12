@@ -54,7 +54,7 @@ Salsa20 has received more direct cryptanalysis, so I decided to use that. The pe
 
 AES is perfectly fine, but several features of Salsa20 made it attractive. The most attractive feature is the trivial key setup time. AES requires an expensive computation to "unpack" a key, while for Salsa20 it's almost free. Keys are juggled a lot, so this improves performance and reduces memory use. The other major attractive feature is the simplicity and easy code portability of the implementation.
 
-### Why not use _<insert other more commonly used crypto library>_?
+### Why not use _insert other more commonly used crypto library here_?
 
 I wanted to ruthlessly avoid outside library dependencies, since this makes it easier to port and package the code. There are some future plans that benefit from this, like embedded and mobile applications.
 
