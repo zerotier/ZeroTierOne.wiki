@@ -4,7 +4,9 @@ Like most secure protocols, all traffic is encrypted from source to destination 
 
 The algorithms used by ZeroTier One are themselves very strong and have been the subject of quite a bit of professional cryptanalysis, but ZeroTier One itself is a new network protocol implemented by a new code base. It hasn't been subjected to the same level of scrutiny (yet). Most cryptosystems are broken not by direct attacks against ciphers but by indirect attacks against implementations, so you should not trust ZeroTier One _absolutely_.
 
-So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans or pictures of dead extraterrestrials. Luckily it's easy enough to use SSH, SFTP, SSL/TLS, or another older and better-studied protocol to add another layer of security.
+So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans or pictures of dead extraterrestrials. Luckily it's easy enough to use SSH, SFTP, SSL/TLS, or another older and better-studied protocol to add another layer of security overtop. Encryption is fast, so adding another layer won't have much impact on performance unless you're on a very slow computer.
+
+Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_ a lot.
 
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
