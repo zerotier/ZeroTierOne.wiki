@@ -6,6 +6,8 @@ Like most secure protocols, all traffic is encrypted from source to destination 
 
 The algorithms used by ZeroTier One are themselves very strong and have been the subject of quite a bit of professional cryptanalysis, but ZeroTier One itself is a new network protocol implemented by a new code base. It hasn't been subjected to the same level of scrutiny (yet). Most cryptosystems are broken not by direct attacks against ciphers but by indirect attacks against implementations, so you should not trust ZeroTier One _absolutely_.
 
+In addition, certain more advanced cryptosystem features such as [forward secrecy](http://en.wikipedia.org/wiki/Forward_secrecy) have been intentionally omitted from ZeroTier One's design in favor of simplicity and performance.
+
 So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans or pictures of dead extraterrestrials. Luckily it's easy enough to use SSH, SFTP, SSL/TLS, or another older and better-studied protocol to add another layer of security overtop. Encryption is fast, so adding another layer won't have much impact on performance unless you're on a very slow computer.
 
 Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_ a lot.
@@ -48,18 +50,28 @@ Another DJB algorithm is used for actual data encryption: [Salsa20](http://en.wi
 
 ### Why not use the faster/newer ChaCha variant of Salsa20?
 
-Salsa20 has received more direct cryptanalysis, so I decided to use that. The performance difference is almost undetectable in my testing on modern chips (e.g. Intel Core i5).
+Classic Salsa20 has received more cryptanalysis, so I decided to use that. The performance difference is almost undetectable in my testing on modern chips (e.g. Intel Core i5), and symmetric encryption does not rank highly in profiling analysis for this app.
 
 ### Why not use AES?
 
-AES is perfectly fine, but several features of Salsa20 made it attractive. The most attractive feature is the trivial key setup time. AES requires an expensive computation to "unpack" a key, while for Salsa20 it's almost free. Keys are juggled a lot, so this improves performance and reduces memory use. The other major attractive feature is the simplicity and easy code portability of the implementation.
+AES is perfectly fine, but several features of Salsa20 made it better. The most attractive feature is the trivial key setup time. AES requires an expensive computation to "unpack" a key, while for Salsa20 it's almost free. Keys are juggled a lot, so this improves performance and reduces memory use. The other major attractive feature is the simplicity and easy code portability of the implementation.
 
-### Why not use _insert other more commonly used crypto library here_?
+The odds of someone finding a flaw in the ZeroTier One protocol or code base itself are infinitely greater than the odds of someone finding a major flaw in Salsa20 that allows them to actually read Salsa20-encrypted traffic.
+
+### Why not use _insert other more commonly used crypto or networking library here_?
 
 I wanted to ruthlessly avoid outside library dependencies, since this makes it easier to port and package the code. There are some future plans that benefit from this, like embedded and mobile applications.
 
-Crypto libraries are notoriously bad for having weird home-grown build systems, weird coding standards, and other characteristics that makes them irritating to port even to Windows let alone to other more obscure things. I cannot for the life of me understand what's wrong with using standard build systems, stdint.h/inttypes.h, standard SSE compiler intrinsics, etc., but evidently cryptographers have their reasons. I'm just not sure what they are.
+Crypto libraries are notoriously bad for having weird home-grown build systems, weird coding standards, and a whole lot of other not-invented-here syndrome that makes them brutally irritating to port even to Windows let alone to other more obscure things. I cannot for the life of me understand what's wrong with using standard build systems, stdint.h/inttypes.h, standard SSE compiler intrinsics, etc., but evidently cryptographers disagree.
 
 ### More detail on "how hard is it to duplicate a ZeroTier One address?"
 
 A 40-bit address is derived from your public/private key pair. A person would need to generate an average of about 2^40/2 or 549,755,813,888 public/private key pairs to have a good chance of hitting another one that yielded the same address. To make this even harder, we use a computationally expensive and cryptographically strong algorithm to do this derivation, which makes it very computationally expensive to perform all those 549 billion trials. Then, once they've generated an identity whose address collides with yours, they'd have to convince our supernodes to accept it over the one we already have on file. Addresses are first-come-first-claim, so they'd have to break into our servers to do that.
+
+### Does ZeroTier One implement [forward secrecy](http://en.wikipedia.org/wiki/Forward_secrecy) or other advanced techniques?
+
+No, and it isn't likely to do so. Simplicity, performance, and lack of shared state rank higher on the list of design priorities than further strengthening encryption.
+
+ZeroTier One's goal is network virtualization across both local and wide area networks. Strong authentication is required to achieve that since it's nearly impossible to design a solid peer to peer protocol without it, and once you have cryptographic authentication you might as well also encrypt traffic. But the goal is not to fully reproduce the feature set of SSH, TLS, IPSec, or other more specifically security-geared protocols.
+
+Use of protocols like these as additional layers of security is recommended if that level of protection is desired.
