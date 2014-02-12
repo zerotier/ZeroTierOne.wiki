@@ -1,4 +1,6 @@
-### How secure is this thing?
+## Part 1: Common Questions
+
+### How secure is this thing in general?
 
 Like most secure protocols, all traffic is encrypted from source to destination using strong encryption and is authenticated via public key cryptography.
 
@@ -11,6 +13,14 @@ Multiple layers are commonly used in security implementations. Security professi
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
 No, since we don't have your private key. It may sometimes be relayed through our servers (only before a P2P link is made or if one cannot be established) but all we can see is _that_ you are communicating and a little bit of information like packet sizes. Packet content just looks like encrypted gobbledegook to us or anyone else monitoring your connection.
+
+### What dangers am I exposing myself to by joining virtual networks?
+
+Just as with any other network connection, it depends on the network. Private networks can be thought of like LANs or password-protected WiFi networks. Public networks are like really big coffee shops where anyone can sit down and connect. You shouldn't trust either completely, but you should trust public networks less.
+
+If you join public networks, we recommend that you take special care to make sure nothing is shared (without authentication) that you don't want others to see. Things to look for include directories that are shared with "guest" access (no user/password required), iTunes or other music player shares, iPhoto or other photo apps that might support LAN sharing, chat programs, and editors that support LAN collaboration. Make sure these sharing features are protect or off unless you want people to freely browse your data.
+
+As always, you should make sure your operating system is fully up to date on all security patches. All of this applies in other situations as well. Public networks are like virtual coffee shops, but real coffee shops are like real ones.
 
 ### Where is my private key stored?
 
