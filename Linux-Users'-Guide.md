@@ -19,3 +19,9 @@ See the command line interface guide.
 * Make sure your local firewall permits at a minimum UDP traffic to and from local port 9993.
 
 * Depending on your distribution and system configuration, some users may have issues with SELinux preventing the zerotier-one daemon from talking to the network or opening and configuring network tap devices. Right now you're on your own here, though in the future we may have baked-in support for SELinux configuration.
+
+* The /proc filesystem must be mounted, though it's rare to find a system where it isn't outside of weird ultra-tiny embedded devices where this probably won't run anyway.
+
+* The installer is a self-unpacking shell script (similar to a "shar" archive) and requires "/bin/bash" and the standard set of shell scripting utilities such as "test," "cut," etc. If these are missing installation may fail.
+
+* If you have anything other than x86 or x64 architecture you will have to build from source.
