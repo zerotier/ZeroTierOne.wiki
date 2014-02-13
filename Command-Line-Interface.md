@@ -26,15 +26,14 @@ Commands are:
 * **terminate**: cause the daemon to terminate (may be automatically restarted on some systems)
 * **updatecheck**: check for updates now (if this is an official build with software updates compiled in)
 
-# Authorizing a non-privieged user to use zerotier-cli
+# Authorizing a non-privieged user
 
 On Linux, from the home directory of the user to authorize:
 
     sudo cat /var/lib/zerotier-one/authtoken.secret >>.zeroTierOneAuthToken
-    chown user:group .zeroTierOneAuthToken
     chmod 0600 .zeroTierOneAuthToken
 
-The second **chown** step is not required if you're running as said user, of course.
+The file must be owned by the user you wish to authorize as well, so if you're not that user you'll need to `sudo chown user:group .zeroTierOneAuthToken`.
 
 On Macintosh the GUI (/Applications/ZeroTier One.app) will authorize the current user automatically if you run it and enter an administrator password. If you want to do it manually, it's just like above except the files are located in different places.
 
