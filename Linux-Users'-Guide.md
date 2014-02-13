@@ -22,6 +22,6 @@ See the command line interface guide.
 
 * The /proc filesystem must be mounted, though it's rare to find a system where it isn't outside of weird ultra-tiny embedded devices where this probably won't run anyway.
 
-* The installer is a self-unpacking shell script (similar to a "shar" archive) and requires "/bin/bash" and the standard set of shell scripting utilities such as "test," "cut," etc. If these are missing installation may fail.
+* The installer is a self-unpacking shell script and requires **/bin/bash** and the standard set of shell scripting utilities such as **test**, **cut**, etc. If these are missing installation may fail.
 
 * If you have anything other than x86 or x64 architecture you will have to build from source.
