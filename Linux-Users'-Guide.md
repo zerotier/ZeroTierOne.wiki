@@ -12,6 +12,10 @@
 
 See the [command line interface guide](Command-Line-Interface).
 
+# Uninstalling
+
+`sudo /var/lib/zerotier-one/uninstall.sh`
+
 # Linux Gotchas
 
 * If you cannot join networks, check to make sure the **tun** kernel module is available or tun/tap support is compiled into the kernel.
