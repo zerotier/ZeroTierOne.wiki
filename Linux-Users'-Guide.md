@@ -10,7 +10,7 @@
 
 # Using ZeroTier One on Linux
 
-See the command line interface guide.
+See the [command line interface guide](Command-Line-Interface).
 
 # Linux Gotchas
 
