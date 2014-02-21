@@ -2,6 +2,10 @@
 
 ## Network protocol
 
+### What protocol does this use?
+
+The ZeroTier One protocol, an entirely new one. It does not use the OpenVPN protocol or any other existing VPN protocol.
+
 ### Is this a meshnet?
 
 Not quite. The present deployment represents a compromise between the desire to decentralize and other concerns such as speed, robustness, instant-on/zero-configuration capability, and shipping something that works reliably _now_.
@@ -17,6 +21,10 @@ The protocol is however designed to facilitate evolution toward a full meshnet i
 A supernode is just an always-on regular node that sits on a server with a static globally reachable IP address and a lot of bandwidth. They run _exactly_ the same software as a regular client. There are no closed-source extensions.
 
 There are some slight differences in how they behave. If a client detects that its address is on the list of supernodes defined in _Defaults.cpp_, it behaves as a supernode. There are only two big differences: (1) supernodes do not actively ping other nodes except each other, and (2) supernodes will always keep propagating multicast frames even if they've seen them before.
+
+### Where is the protocol documented?
+
+Right now you'll have to read the code. Start with [Packet.hpp](https://github.com/zerotier/ZeroTierOne/blob/master/node/Packet.hpp). An RFC is planned for the future once this is out of beta and the protocol is considered completely stable.
 
 ## Security and Cryptography
 
