@@ -12,7 +12,7 @@ So how much should you trust it? It all comes down to how paranoid you are. Zero
 
 Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_.
 
-It might sound like I'm criticizing my own protocol, but I'm only talking straight with you. If you search the web you will find many cryptographic apps that make grandiose claims about the bulletproof nature of their security. This is a strong claim to make even for a very time-tested, peer-reviewed, mature system, let alone something new. Anyone saying this about a completely new protocol is not being honest with you.
+(P.S.: It might sound like I'm almost discouraging you from using this, but I'm not. I'm just being honest. Anyone who claims a completely new system is unassailable from a security point of view is blowing hot air. If you prefer to use a system by someone who lies about its security, search the web and you can find many.)
 
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
