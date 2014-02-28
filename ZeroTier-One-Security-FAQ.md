@@ -1,3 +1,5 @@
+There are two parts to this FAQ. The first part gives you a less technical overview, while the second part dives into the specifics.
+
 ## Part 1: Common Questions
 
 ### How secure is this thing in general?
