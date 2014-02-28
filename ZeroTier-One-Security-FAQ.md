@@ -20,7 +20,7 @@ Layering is common in the security world. Security professionals use the phrase 
 
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
-No, since we don't have your private key. It may sometimes be relayed through our servers (only before a P2P link is made or if one cannot be established) but all we can see is _that_ you are communicating and a little bit of information like packet sizes. Packet content just looks like encrypted gobbledegook to us or anyone else monitoring your connection.
+No. Unicast traffic is encrypted on your computer using its recipient's key, meaning it can only be decrypted by the recipient (unless someone finds a flaw or steals their private key). It may be relayed through our servers if you can't establish a peer to peer link, but we can't see what's inside.
 
 ### What dangers am I exposing myself to by joining virtual networks?
 
