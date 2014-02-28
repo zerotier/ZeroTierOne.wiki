@@ -12,9 +12,9 @@ In addition, certain more advanced cryptosystem features such as [forward secrec
 
 So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But I would not trust it (alone) with classified war plans, databases full of customer credit card numbers, or pictures of dead extraterrestrials.
 
-Luckily it's easy enough to use other older and better scrutinized secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it. That way if someone finds a deadly flaw in the ZeroTier One protocol, your most sensitive data is still protected by someone else.
+Luckily it's easy enough to use other older and better scrutinized secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it. That way if someone finds a deadly flaw in the ZeroTier One protocol, your most sensitive data is still protected by something else.
 
-Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_.
+Layering is common in the security world. Security professionals use the phrase _defense in depth_.
 
 (P.S.: It might sound like I'm almost discouraging you from using this, but I'm not. I'm just being honest. Anyone who claims a completely new system is unassailable from a security point of view is blowing hot air. If you prefer to use a system by someone who lies about its security, search the web and you can find many.)
 
