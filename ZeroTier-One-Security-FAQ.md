@@ -10,7 +10,9 @@ The cryptographic building blocks used by ZeroTier One have been the subject of 
 
 So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans, databases full of customer credit card numbers, or pictures of dead extraterrestrials. Luckily it's easy enough to use other older and better scrutinized secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it.
 
-Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_ a lot.
+Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_.
+
+It might sound like I'm criticizing my own protocol, but I'm only talking straight with you. If you search the web you will find many cryptographic apps that make grandiose claims about the bulletproof nature of their security. This is a strong claim to make even for a very time-tested, peer-reviewed, mature system, let alone something new. Anyone saying this about a completely new protocol is not being honest with you.
 
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
