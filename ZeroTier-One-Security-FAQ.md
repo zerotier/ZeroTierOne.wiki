@@ -8,9 +8,11 @@ Like most secure protocols, all traffic is encrypted from source to destination 
 
 The cryptographic building blocks used by ZeroTier One have been the subject of quite a bit of professional cryptanalysis, but ZeroTier One itself is a new network protocol implemented by a new code base. It hasn't been subjected to the same level of scrutiny (yet). Most cryptosystems are broken not by direct attacks against ciphers but by indirect attacks against implementations, so you should not trust ZeroTier One _absolutely_.
 
-(In addition, certain more advanced cryptosystem features such as [forward secrecy](http://en.wikipedia.org/wiki/Forward_secrecy) have been intentionally omitted from ZeroTier One's design in favor of simplicity and performance.)
+In addition, certain more advanced cryptosystem features such as [forward secrecy](http://en.wikipedia.org/wiki/Forward_secrecy) have been intentionally omitted from ZeroTier One's design in favor of simplicity and performance.
 
-So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But we would not trust it (alone) with classified war plans, databases full of customer credit card numbers, or pictures of dead extraterrestrials. Luckily it's easy enough to use other older and better scrutinized secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it.
+So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But I would not trust it (alone) with classified war plans, databases full of customer credit card numbers, or pictures of dead extraterrestrials.
+
+Luckily it's easy enough to use other older and better scrutinized secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it. That way if someone finds a deadly flaw in the ZeroTier One protocol, your most sensitive data is still protected by someone else.
 
 Multiple layers are commonly used in security implementations. Security professionals use the phrase _defense in depth_.
 
