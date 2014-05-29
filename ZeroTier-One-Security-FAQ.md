@@ -2,9 +2,11 @@ There are two parts to this FAQ. The first part gives you a less technical overv
 
 ## Part 1: Common Questions
 
-### How secure is this thing in general?
+### How secure is this thing?
 
-Like most secure protocols, all traffic is encrypted from source to destination using strong encryption and is authenticated via public key cryptography.
+All traffic is encrypted from source to destination using strong (256-bit) encryption and is authenticated via public key cryptography (256-bit elliptic curve).
+
+... but ...
 
 The cryptographic building blocks used by ZeroTier One have been the subject of quite a bit of professional cryptanalysis, but ZeroTier One itself is a new network protocol implemented by a new code base. It hasn't been subjected to the same level of scrutiny (yet). Most cryptosystems are broken not by direct attacks against ciphers but by indirect attacks against implementations, so you should not trust ZeroTier One _absolutely_.
 
@@ -12,19 +14,21 @@ In addition, certain more advanced cryptosystem features such as [forward secrec
 
 So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But I would not trust it (alone) with classified war plans, databases full of customer credit card numbers, or pictures of dead extraterrestrials.
 
-Luckily it's easy enough to use other older and better scrutinized secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it. That way if someone finds a deadly flaw in the ZeroTier One protocol, your most sensitive data is still protected by something else.
+Luckily it's easy enough to use other secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it. That way if someone finds a deadly flaw in the ZeroTier One protocol, your most sensitive data is still safe.
 
 Layering is common in the security world. Security professionals use the phrase _defense in depth_.
 
-(P.S.: It might sound like I'm almost discouraging you from using this, but I'm not. I'm just being honest. Anyone who claims a completely new system is unassailable from a security point of view is blowing hot air. If you prefer to use a system by someone who lies about its security, search the web and you can find many.)
-
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
-No. Unicast traffic is encrypted on your computer using its recipient's key, meaning it can only be decrypted by the recipient (unless someone finds a flaw or steals their private key). It may be relayed through our servers if you can't establish a peer to peer link, but we can't see what's inside.
+For direct unicast traffic, no. It may be relayed through our servers if you can't establish a peer to peer link, but all we can see is packets of encrypted gibberish. We don't have the keys.
+
+Multicast traffic -- traffic destined for multiple recipients on a virtual network -- is passed from peer to peer and might be read by any member of a virtual network or by ZeroTier's supernodes. For multicast that's the point. This stuff is intended for distribution on a network. It's stuff like mDNS/Bonjour and Netbios announcements, IP location queries, and other plumbing-related traffic.
 
 ### What dangers am I exposing myself to by joining virtual networks?
 
-Just as with any other network connection, it depends on the network. Private networks can be thought of like LANs or password-protected WiFi networks. Public networks are like really big coffee shops where anyone can sit down and connect. You shouldn't trust either completely, but you should trust public networks less.
+It depends on the network and who else is allowed to join it. 
+
+Private ZT1 networks could be compared to encrypted WiFi with "WPA2 enterprise" authentication and MAC whitelisting. Only devices allowed by the network's administrator are allowed to connect. Public networks are like virtual coffee shop WiFi networks. You shouldn't trust either completely, but you should trust public networks less. Anyone in the world can join them.
 
 If you join public networks, we recommend that you take special care to make sure nothing is shared (without authentication) that you don't want others to see. Things to look for include directories that are shared with "guest" access (no user/password required), iTunes or other music player shares, iPhoto or other photo apps that might support LAN sharing, chat programs, and editors that support LAN collaboration. Make sure these sharing features are restricted or turned off unless you want people to freely access them. Don't secure things with easy passwords.
 
@@ -36,9 +40,15 @@ All that advice is more or less universal. If ZeroTier One public networks are l
 
 ### Where is my private key stored?
 
-Your private key is stored in a file called _identity.secret_, which is located in ZeroTier One's system-wide data directory. Where this is saved varies by operating system.
+Your private key is stored in a file called _identity.secret_, which is located in ZeroTier One's system-wide data directory. Where this is saved varies by operating system. Here are some common locations:
+
+Macintosh: /Library/Application Support/ZeroTier/One/identity.secret
+Linux: /var/lib/zerotier-one/identity.secret
+Windows: /ProgramData/ZeroTier/One/identity.secret
 
 This key defines your identity on the network, so be careful not to store it somewhere insecure. If someone steals it they can impersonate your computer on any virtual network you're a member of, as well as decrypt your traffic.
+
+Since this key defines your identity, this also means you can move a ZeroTier One identity by moving it. Deleting identity.public and identity.secret on one machine and copying them from another makes the target system have the same address. (Right now you can't share an address between devices. Trying to do so will cause one to get packets for the other and things like TCP won't work.)
 
 ### You say duplicating ZeroTier addresses or impersonating nodes is extremely difficult. How difficult is it?
 
@@ -46,7 +56,7 @@ Very, but not absolutely impossible. Since it's not impossible, we do not recomm
 
 Using network addresses as lone security credentials for authentication is _always_ considered a bad idea no matter what kind of network you are on. It's actually a lot harder to impersonate an address on a ZeroTier One network than it is on a regular LAN or on the open Internet.
 
-## Part 2: Really Geeky Technical Stuff
+## Part 2: Even More Geeky Technical Stuff
 
 ### What algorithms does ZeroTier One use and how does it use them?
 
@@ -60,7 +70,7 @@ Classic Salsa20 has received more cryptanalysis, so I decided to use that. The p
 
 ### Why not use AES?
 
-AES is perfectly fine, but several features of Salsa20 made it better. The most attractive feature is the trivial key setup time. AES requires an expensive computation to "unpack" a key, while for Salsa20 it's almost free. Keys are juggled a lot, so this improves performance and reduces memory use. The other major attractive feature is the simplicity and easy code portability of the implementation.
+AES is perfectly fine, but several features of Salsa20 made it better for this app. The most attractive feature is the trivial key setup time. AES requires an expensive computation to "unpack" a key, while for Salsa20 it's almost free. Keys are juggled a lot, so this improves performance and reduces memory use. The other major attractive feature is the simplicity and easy code portability of the implementation.
 
 The odds of someone finding a flaw in the ZeroTier One protocol or code base itself are infinitely greater than the odds of someone finding a major flaw in Salsa20 that allows them to actually read Salsa20-encrypted traffic.
 
