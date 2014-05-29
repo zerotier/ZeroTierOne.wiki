@@ -44,7 +44,7 @@ Your private key is stored in a file called _identity.secret_, which is located 
 
 Macintosh: /Library/Application Support/ZeroTier/One/identity.secret<br>
 Linux: /var/lib/zerotier-one/identity.secret<br>
-Windows: /ProgramData/ZeroTier/One/identity.secret
+Windows: C:\ProgramData\ZeroTier\One\identity.secret
 
 This key defines your identity on the network, so be careful not to store it somewhere insecure. If someone steals it they can impersonate your computer on any virtual network you're a member of, as well as decrypt your traffic.
 
