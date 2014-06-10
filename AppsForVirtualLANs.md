@@ -1,0 +1,16 @@
+## Fun and productive apps to use on virtual LANs
+
+(Other than all the obvious things: SSH, SFTP, FTP, Apple and SMB file sharing, Bonjour/mDNS, etc.)
+
+### iTunes
+
+Built-in iTunes music library sharing works on virtual LANs. Share your music and others can listen to it!
+
+### [SubEthaEdit](http://www.codingmonkeys.de/subethaedit/)
+
+SubEthaEdit collaborative LAN editing allows multiple users to edit the same document.
+
+### [Dukto](https://code.google.com/p/dukto/)
+
+Dukto is an easy to use cross-platform tool for transferring files and minimal chat over a LAN. It will auto-discover, so launch it and you'll see all other Dukto users on all the physical and virtual LANs you're on.
+
