@@ -4,4 +4,4 @@ This wiki hosts technical documents, FAQs, and HOWTOs, especially for power user
 * [Command Line Interface](Command-Line-Interface)
 * [Technical FAQ](Technical-FAQ)
 * [Security FAQ](ZeroTier-One-Security-FAQ)
-* [Apps for virtual LANs](AppsForVirtualLANs)
+* [Apps for Virtual LANs](AppsForVirtualLANs)
