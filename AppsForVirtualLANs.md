@@ -17,3 +17,7 @@ Dukto is an easy to use cross-platform tool for transferring files and minimal c
 ### [D-LAN](http://www.d-lan.net)
 
 D-LAN is another simple LAN file transfer app.
+
+### [VNC](http://www.realvnc.com)
+
+VNC is a well-known app for remote desktop sharing. It supports remote control and a view-only mode for presentations and demos.
