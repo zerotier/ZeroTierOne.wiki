@@ -14,3 +14,7 @@ SubEthaEdit collaborative LAN editing allows multiple users to edit the same doc
 
 Dukto is an easy to use cross-platform tool for transferring files and minimal chat over a LAN. It will auto-discover, so launch it and you'll see all other Dukto users on all the physical and virtual LANs you're on.
 
+### [D-LAN](http://www.d-lan.net)
+
+D-LAN is another simple LAN file transfer app.
+
