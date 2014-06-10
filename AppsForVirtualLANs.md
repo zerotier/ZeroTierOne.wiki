@@ -6,6 +6,10 @@
 
 Built-in iTunes music library sharing works on virtual LANs. Share your music and others can listen to it! This is read-only, but check which libraries / collections are shared if you have private things you don't want others to see.
 
+### [Fenix](http://fenixwebserver.com)
+
+Fenix is a beautifully designed user-friendly local web server for serving local files. Spin up a web server with Fenix and (as long as your local firewall allows it) users on virtual networks can see it. Use it to demo web sites or send files by sharing them via local web servers and sending users a link.
+
 ### [SubEthaEdit](http://www.codingmonkeys.de/subethaedit/)
 
 SubEthaEdit collaborative LAN editing allows multiple users to edit the same document.
