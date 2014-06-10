@@ -4,7 +4,7 @@
 
 ### [iTunes](https://www.apple.com/itunes/)
 
-Built-in iTunes music library sharing works on virtual LANs. Share your music and others can listen to it!
+Built-in iTunes music library sharing works on virtual LANs. Share your music and others can listen to it! This is read-only, but check which libraries / collections are shared if you have private things you don't want others to see.
 
 ### [SubEthaEdit](http://www.codingmonkeys.de/subethaedit/)
 
