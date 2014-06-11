@@ -6,6 +6,10 @@
 
 Built-in iTunes music library sharing works on virtual LANs. Share your music and others can listen to it! This is read-only, but check which libraries / collections are shared if you have private things you don't want others to see.
 
+### [Git](http://www.git-scm.com)
+
+Git, of course. With a flat virtual network Git can be used as intended -- as a peer to peer version control system!
+
 ### [Fenix](http://fenixwebserver.com)
 
 Fenix is a beautifully designed user-friendly local web server for serving local files. Spin up a web server with Fenix and (as long as your local firewall allows it) users on virtual networks can see it. Use it to demo web sites or send files by sharing them via local web servers and sending users a link.
