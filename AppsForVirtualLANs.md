@@ -18,14 +18,14 @@ SubEthaEdit collaborative LAN editing allows multiple users to edit the same doc
 
 Dukto is an easy to use cross-platform tool for transferring files and minimal chat over a LAN. It will auto-discover, so launch it and you'll see all other Dukto users on all the physical and virtual LANs you're on.
 
+### [IP Messenger](http://ipmsg.org/index.html.en)
+
+Another open source LAN messenger / transfer app with both GUI front ends and command line tools.
+
 ### [D-LAN](http://www.d-lan.net)
 
-D-LAN is another simple LAN file transfer app.
+D-LAN is another simple free LAN file transfer app.
 
 ### [VNC](http://www.realvnc.com)
 
 VNC is a well-known app for remote desktop sharing. It supports remote control and a view-only mode for presentations and demos. Note that OSX 10.8 and newer has VNC built in as "remote desktop sharing."
-
-### [IPMsg](http://www.ipmsg.org)
-
-IPMsg is a command line tool that's almost like a modern, encrypted equivalent of old Unix "talk" and "write." Site is in Korean but has translations. Click your language in the top right.
