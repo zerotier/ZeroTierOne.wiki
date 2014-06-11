@@ -26,6 +26,6 @@ D-LAN is another simple LAN file transfer app.
 
 VNC is a well-known app for remote desktop sharing. It supports remote control and a view-only mode for presentations and demos. Note that OSX 10.8 and newer has VNC built in as "remote desktop sharing."
 
-### [IPMsg](https://github.com/shaung/ipmsg)
+### [IPMsg](http://www.ipmsg.org)
 
-IPMsg is a command line tool that's almost like a modern, encrypted equivalent of old Unix "talk" and "write."
+IPMsg is a command line tool that's almost like a modern, encrypted equivalent of old Unix "talk" and "write." Site is in Korean but has translations. Click your language in the top right.
