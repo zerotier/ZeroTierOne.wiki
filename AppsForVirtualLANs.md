@@ -10,6 +10,10 @@ Built-in iTunes music library sharing works on virtual LANs. Share your music an
 
 Git, of course. With a flat virtual network Git can be used as intended -- as a peer to peer version control system!
 
+### [ExpanDrive](http://www.expandrive.com)
+
+ExpanDrive will let you mount almost anything, from SFTP servers to probably your toaster, as a drive on a Mac or Windows system. It will run over a virtual LAN just as easily as it will over a physical one, and often works better than the antiquated remote drive mounting protocols bundled with most OSes.
+
 ### [Fenix](http://fenixwebserver.com)
 
 Fenix is a beautifully designed user-friendly local web server for serving local files. Spin up a web server with Fenix and (as long as your local firewall allows it) users on virtual networks can see it. Use it to demo web sites or send files by sharing them via local web servers and sending users a link.
