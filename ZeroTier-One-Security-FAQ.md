@@ -6,17 +6,11 @@ There are two parts to this FAQ. The first part gives you a less technical overv
 
 All traffic is encrypted from source to destination using strong (256-bit) encryption and is authenticated via public key cryptography (256-bit elliptic curve).
 
-... but ...
+ZeroTier itself is developed from the ground up using modern secure coding practices, and its protocol is likewise a modern design. This is a bit of a double-edged sword. On one hand, it's less of a mess than old protocols like SSL/TLS. But on the other hand, the protocol has been through less peer review. A few knowledgeable developers on GitHub have looked it over, but it has yet to undergo a rigorous peer review.
 
-The cryptographic building blocks used by ZeroTier One have been the subject of quite a bit of professional cryptanalysis, but ZeroTier One itself is a new network protocol implemented by a new code base. It hasn't been subjected to the same level of scrutiny (yet). Most cryptosystems are broken not by direct attacks against ciphers but by indirect attacks against implementations, so you should not trust ZeroTier One _absolutely_.
+The more people use it, the more that will change. At this point we feel pretty confident to make the following recommendation:
 
-In addition, certain more advanced cryptosystem features such as [forward secrecy](http://en.wikipedia.org/wiki/Forward_secrecy) have been intentionally omitted from ZeroTier One's design in favor of simplicity and performance.
-
-So how much should you trust it? It all comes down to how paranoid you are. ZeroTier One provides one layer of security for your data. If it's photos of your cat, video game traffic, media files, or test data, that's probably enough. But I would not trust it (alone) with classified war plans, databases full of customer credit card numbers, or pictures of dead extraterrestrials.
-
-Luckily it's easy enough to use other secure network protocols on top for another layer of security, or to encrypt highly sensitive data with something like [GPG](http://www.gnupg.org) before transferring it. That way if someone finds a deadly flaw in the ZeroTier One protocol, your most sensitive data is still safe.
-
-Layering is common in the security world. Security professionals use the phrase _defense in depth_.
+It's probably okay to trust with *ordinary* data and casual security. But if you have a list of 10,000 customer credit card numbers or pictures of dead aliens, we recommend encrypting that kind of data with a more heavily reviewed system like OpenPGP/GnuPG and/or transferring it over a mature protocol like SFTP. That will cover you in the event that someone is able to crack ZeroTier's protocol somehow.
 
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
