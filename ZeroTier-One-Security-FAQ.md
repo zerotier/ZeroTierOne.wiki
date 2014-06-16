@@ -6,11 +6,13 @@ There are two parts to this FAQ. The first part gives you a less technical overv
 
 All traffic is encrypted from source to destination using strong (256-bit) encryption and is authenticated via public key cryptography (256-bit elliptic curve). More details are below in the "more technical" section of this FAQ.
 
-ZeroTier itself is developed from the ground up using modern secure coding practices, and its protocol is likewise a modern design. This is a bit of a double-edged sword. On one hand, it's less of a mess than old protocols like SSL/TLS. But on the other hand, the protocol has been through less peer review. A few knowledgeable developers on GitHub have looked it over, but it has yet to undergo a rigorous peer review.
+ZeroTier itself is developed from the ground up using modern secure coding practices, and its protocol is likewise a modern design. This is a bit of a double-edged sword. On one hand, it's less of a mess than old protocols like SSL/TLS. But on the other hand, the protocol has been examined by fewer eyes. A few knowledgeable developers on GitHub have looked it over, but it has yet to undergo a rigorous peer review.
 
 The more people use it, the more that will change. At this point we feel pretty confident to make the following recommendation:
 
 It's probably okay to trust with *ordinary* data and casual security. But if you have a list of 10,000 customer credit card numbers or pictures of dead aliens, we recommend encrypting that kind of data with a more heavily reviewed system like OpenPGP/GnuPG and/or transferring it over a mature protocol like SFTP. That will cover you in the event that someone is able to crack ZeroTier's protocol somehow.
+
+There are some advanced security features like PFS (perfect forward security / secrecy) that ZeroTier does not and may not ever implement. Its primary goal is speed, simplicity, and user experience. Some complex and latency-introducing features have deliberately been left out of the design. This is another argument for the use of a second layer of encryption (a.k.a. defense in depth) for *extremely* sensitive data.
 
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
