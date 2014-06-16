@@ -4,7 +4,7 @@ There are two parts to this FAQ. The first part gives you a less technical overv
 
 ### How secure is this thing?
 
-All traffic is encrypted from source to destination using strong (256-bit) encryption and is authenticated via public key cryptography (256-bit elliptic curve).
+All traffic is encrypted from source to destination using strong (256-bit) encryption and is authenticated via public key cryptography (256-bit elliptic curve). More details are below in the "more technical" section of this FAQ.
 
 ZeroTier itself is developed from the ground up using modern secure coding practices, and its protocol is likewise a modern design. This is a bit of a double-edged sword. On one hand, it's less of a mess than old protocols like SSL/TLS. But on the other hand, the protocol has been through less peer review. A few knowledgeable developers on GitHub have looked it over, but it has yet to undergo a rigorous peer review.
 
