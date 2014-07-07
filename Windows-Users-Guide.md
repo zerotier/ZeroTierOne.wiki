@@ -10,3 +10,12 @@ The usual method of changing this is to go to Control Panel -> Network and Shari
 
 ![](https://www.zerotier.com/img/blog/winNetworkAndSharingCenter.png)
 
+Unfortunately there is an issue -- it's documented as GitHub issue #48 -- that makes it impossible to change the network's status there. Note that the virtual LAN says "Unidentified network" and the link below to change it is not a link.
+
+Work is in progress to fix this, but in the short term there is a workaround. Go to the Start menu and type "gpedit.msc" to bring up the local group policy editor. Select Computer Configuration -> Windows Settings -> Security Settings -> Windows Firewall with Advanced Security -> Network List Manager Policies.
+
+![](https://www.zerotier.com/img/blog/winLocalGroupPolicyEditor.png)
+
+Then, on the right, double click on "Unidentified Networks". Under "Location Type" you can change the network location for these. Select "Private" to make them trusted private networks.
+
+Note that this will apply to *all* virtual networks and other unidentified networks, not just one of them. You'll have to wait for issue #48 to be closed for the ability to individually configure them. :(
