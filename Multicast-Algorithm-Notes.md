@@ -26,14 +26,37 @@ As it stands now, these are the goals for multicast:
 
 4. Mobile devices and other bandwidth-constrained things should be able to opt out of all but critical messages.
 
-## Partitioned Peer-to-Peer Breadth-first Propagation with Prioritized Triage
+## Partitioned Peer-to-Peer Breadth-first Propagation with Prioritized Triage (P5)
 
-Let's take those terms one by one, though not necessarily in the same order. Coders will find it helpful to take a look at the comments and handler for VERB_MULTICAST_FRAME in Packet.hpp and PacketDecoder.cpp in the ZeroTier One source.
+I call this algorithm P5 for short, which comes from counting the P's. The P5 algorithm has the following tunable parameters. Don't worry if they don't make sense yet. They will.
 
-### Breadth-first Traversal
+* Restriction prefix length (in bits)
+* Maximum propagation depth per restriction prefix domain (hops)
+* Bandwidth preload: balance to "preload" in bandwidth limit account (per device per multicast channel, bytes)
+* Bandwidth accrual: rate of accrual (per device per multicast channel, bytes per second)
+* Bandwidth max balance: maximum permitted balance (per device per multicast channel, bytes)
+
+Coders will find it helpful to take a look at:
+
+* VERB_MULTICAST_FRAME and VERB_MULTICAST_LIKE in Packet.hpp
+* The handlers for these verbs in PacketDecoder.cpp
+* MulticastGroup.hpp
+* BandwidthAccount.hpp
+
+The code is reasonably well commented, especially the verb definitions in Packet.hpp.
+
+### Partitioned
+
+
+
+### Peer-toPeer Breadth-first Propagation
 
 A peer to peer network is a graph; a bunch of devices connected together by links. To multicast over a peer to peer network, we have to traverse the graph and "visit" all the devices that are interested in it (or as many as possible). We have to do this efficiently, and in a way that protects against both intentional amplification attacks and unintentional pathological behavior.
 
-For those who don't recall, here is a refresher on graph (and tree) traversal algorithms. We are interested in breadth-first traversal, the second method presented in the video:
+For those who don't recall, [here is a refresher on graph traversal algorithms](http://youtu.be/zLZhSSXAwxI). We are interested in breadth-first traversal, the second method presented in the video.
 
-<iframe width="420" height="315" src="//www.youtube.com/embed/zLZhSSXAwxI" frameborder="0" allowfullscreen></iframe>
+### Additional Distinguishing Information (ADI)
+
+## Multicast Bandwidth Quotas
+
+## The Supernode Role in Multicast
