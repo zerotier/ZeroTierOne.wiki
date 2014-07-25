@@ -117,9 +117,9 @@ IPv6 NDP is much better behaved. It uses multicast groups comprised of 24 bits o
 
 ## Potential Future Modifications
 
-### IPv4 ARP and NDP emulation
+### ARP and NDP emulation
 
-To make IPv4 ARP and IPv6 NDP even more reliable, they could be handled out-of-band. There are various ways this could be done, but taking them off the normal multicast system would also improve security by making ARP/NDP spoofing and poisoning impossible.
+To make IPv4 ARP and IPv6 NDP even more reliable, they could be handled out-of-band. Taking them off the normal multicast system would also improve security by making ARP/NDP spoofing and poisoning impossible. It would also allow some devices, notably mobile ones and those on slow links, to turn off multicast entirely.
 
 ### DHT and/or supernode-administered database to replace MULTICAST_LIKE
 
