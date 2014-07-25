@@ -6,3 +6,4 @@ This wiki hosts technical documents, FAQs, and HOWTOs, especially for power user
 * [Technical FAQ](Technical-FAQ)
 * [Security FAQ](ZeroTier-One-Security-FAQ)
 * [Apps for Virtual LANs](AppsForVirtualLANs)
+* [Multicast Algorithm](https://github.com/zerotier/ZeroTierOne/wiki/Multicast-Algorithm-Notes)
