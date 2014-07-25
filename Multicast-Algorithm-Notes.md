@@ -55,7 +55,7 @@ When a device receives a multicast, it validates it and then adds all the device
 
 ### Partitioning and the Restriction Prefix
 
-Multicast propagation is linear from peer to peer, but the initial sender may submit a multicast packet more than once. Each submission will take a path restricted to those devices whose 40-bit ZeroTier addresses end with a given bit pattern. The length of this bit pattern is the length of the *restriction prefix*. The number of times a multicast packet is submitted by its originating node is always equal to 2^N where N is the prefix length.
+Multicast propagation is linear from peer to peer, but the initial sender may submit a multicast packet more than once. Each submission will take a path restricted to those devices whose 40-bit ZeroTier addresses end with a given bit pattern. The length of this bit pattern is the length of the *restriction prefix*. The number of times a multicast packet is submitted by its originating node is always equal to 2^PL where PL is the prefix length.
 
 Let's say we set the prefix length to one. The originating peer that sends a multicast will send it twice, once with a prefix of 0 and once with a prefix of 1. This defines two paths through the peer to peer network. One path visits only devices with ZeroTier addresses whose last (least significant) bit is 0, and the other visits those whose last address bit is 1.
 
@@ -83,8 +83,6 @@ Ordinary peers will not relay duplicate multicasts. They keep a history of those
 
 The role of supernodes in multicast is to span sparsely connected groups of multicast recipients. Supernodes know about all devices and receive all MULTICAST_LIKE messages. As such, they can re-fill a multicast packet's FIFO if it becomes empty and keep propagation going.
 
-In the future this role could be replaced by a DHT (distributed hash table) or some other mechanism for tracking multicast subscriptions globally. This may be more efficient if the user base grows dramatically. But as it stands the bandwidth cost on supernodes is small and the result is a simple and reliable system.
-
 ### Bandwidth Quotas
 
 Each multicast group maintains a [BandwidthAccount](https://github.com/zerotier/ZeroTierOne/blob/master/node/BandwidthAccount.hpp) for each sender and each multicast group. This account begins with an initial balance and accrues additional balance up to a maximum. Each multicast packet sent by a given sender counts against this balance. Multicasts that would take the account into the red are dropped.
@@ -111,7 +109,7 @@ If this assumption proves false in the field, this sort order can be changed wit
 
 If you look at [MulticastGroup](https://github.com/zerotier/ZeroTierOne/blob/master/node/MulticastGroup.hpp), note that there are two fields: MAC and ADI. ADI stands for *additional distinguishing information*.
 
-ADI was added to our concept of multicast group to deal with badly designed (or ancient) protocols that are very important but that make use of either indiscriminate broadcast (ff:ff:ff:ff:ff:ff) or an oversubscribed multicast group. The big offender here is IPV4 ARP, which uses broadcast.
+ADI was added to our concept of multicast group to deal with badly designed (or ancient) protocols that are very important but that make use of either indiscriminate broadcast (ff:ff:ff:ff:ff:ff) or an oversubscribed multicast group. The big offender here is IPv4 ARP, which uses broadcast.
 
 For these, special code can be added that recognizes packets of this type and examines them to extract additional information. ARP is currently the only packet type handled in this way. For ARP, ADI contains the 32-bit IP address in question. This transforms it from an indiscriminate broadcast protocol to a highly specific almost-unicast.
 
