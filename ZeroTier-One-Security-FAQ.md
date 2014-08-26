@@ -6,7 +6,7 @@ There are two parts to this FAQ. The first part gives you a less technical overv
 
 All traffic is encrypted from source to destination using strong (256-bit) encryption and is authenticated via public key cryptography (256-bit elliptic curve). More details are below in the "more technical" section of this FAQ.
 
-ZeroTier uses code from [NaCl](http://nacl.cr.yp.to), Daniel J. Bernstein's very highly regarded cryptographic library, as well as several algorithms of his design. The way these algorithms are used is identical to the way they're used in NaCl.
+ZeroTier uses code and algorithms from [NaCl](http://nacl.cr.yp.to), Daniel J. Bernstein's very highly regarded cryptographic library, as well as several algorithms of his design. The way these algorithms are used is identical to the way they're used in NaCl.
 
 The ZeroTier code base itself has been very stable for over a year, but has not yet been professionally audited. Such an audit is planned for the future. It has been informally reviewed by colleagues of ours in computer security, and no significant problems in its overall design were found.
 
