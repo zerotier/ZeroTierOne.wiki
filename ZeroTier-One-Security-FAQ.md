@@ -85,11 +85,3 @@ Crypto libraries are notoriously bad for having weird home-grown build systems, 
 ### More detail on "how hard is it to duplicate a ZeroTier One address?"
 
 A 40-bit address is derived from your public/private key pair. A person would need to generate an average of about 2^40/2 or 549,755,813,888 public/private key pairs to have a good chance of hitting another one that yielded the same address. To make this even harder, we use a computationally expensive and cryptographically strong algorithm to do this derivation, which makes it very computationally expensive to perform all those 549 billion trials. Then, once they've generated an identity whose address collides with yours, they'd have to convince our supernodes to accept it over the one we already have on file. Addresses are first-come-first-claim, so they'd have to break into our servers to do that.
-
-### Does ZeroTier One implement [forward secrecy](http://en.wikipedia.org/wiki/Forward_secrecy) or other advanced techniques?
-
-No, and it isn't likely to do so. Simplicity, performance, and lack of shared state rank higher on the list of design priorities than further strengthening encryption.
-
-ZeroTier One's goal is network virtualization across both local and wide area networks. Strong authentication is required to achieve that since it's nearly impossible to design a solid peer to peer protocol without it, and once you have cryptographic authentication you might as well also encrypt traffic. But the goal is not to fully reproduce the feature set of SSH, TLS, IPSec, or other more specifically security-geared protocols.
-
-Use of protocols like these as additional layers of security is recommended if that level of protection is desired.
