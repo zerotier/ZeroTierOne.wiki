@@ -16,7 +16,7 @@ So to summarize: ZeroTier is secure, but we cannot guarantee that it is *perfect
 
 Like most security professionals **we recommend defense in depth**. Defense in depth means not trusting a single approach or system with all your security. Even if your services run over a secure virtual network (like ZeroTier or another), it's a good idea to *also* guard them with some form of secure authentication. If the data you're transmitting is extremely sensitive (like customer credit card numbers for example), it's a good idea to use a second encrypted channel like SFTP or SSL or to encrypt the data with GPG or a similar tool prior to transferring it between secure enclaves.
 
-Defense in depth means that the compromise of one layer doesn't destroy your entire security posture. All competent security systems should be *hard* to compromise, and with defense in depth you get to benefit from multiple layers of such difficulty.
+Defense in depth means that the compromise of one layer doesn't destroy your entire security posture. All competent security systems are *hard* to compromise, but none are impossible to break. With defense in depth you get to benefit from layers of extreme difficulty.
 
 ### Can you (meaning ZeroTier One LLC) read my traffic?
 
