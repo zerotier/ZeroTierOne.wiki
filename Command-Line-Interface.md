@@ -30,7 +30,7 @@ Commands are:
 
 You can join Earth by running (on Linux and Mac) `sudo zerotier-cli join 8056c2e21c000001`. (Earth is a public virtual network, meaning that it has no access control and allows anyone to join. Make sure your system is up to date and you have no unprotected network services listening.)  See [README.md](https://github.com/zerotier/ZeroTierOne/#zerotier-one---ethernet-virtualization) for more details.
 
-# Authorizing a non-privieged user
+# Authorizing a non-privileged user
 
 On Linux, from the home directory of the user to authorize:
 
