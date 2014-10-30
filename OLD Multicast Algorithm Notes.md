@@ -1,3 +1,5 @@
+**Note: this is the OLD pre1.0.0 multicast algorithm and is kept only for historical purposes.**
+
 ## Introduction
 
 Ethernet multicast allows one device on an Ethernet network to send a message to many others that subscribe to a given multicast channel. Broadcast is the same thing except the message is sent to *all* devices over the broadcast (ff:ff:ff:ff:ff:ff) channel.
