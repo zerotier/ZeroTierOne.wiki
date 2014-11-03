@@ -2,6 +2,10 @@
 
 (Other than all the obvious things: SSH, SFTP, FTP, Apple and SMB file sharing, Bonjour/mDNS, etc.)
 
+### [FireStr](http://www.mempko.com/firestr/firestr.html)
+
+FireStr (Fire★) is a platform for decentralized computing. It includes a number of examples including chat, draw, file transfer, voice chat, and a simple pong game. Using its API you can develop your own plugins to build decentralized mediums for collaboration.
+
 ### [iTunes](https://www.apple.com/itunes/)
 
 Built-in iTunes music library sharing works on virtual LANs. Share your music and others can listen to it! This is read-only, but check which libraries / collections are shared if you have private things you don't want others to see.
