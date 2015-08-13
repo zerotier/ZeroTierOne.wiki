@@ -8,14 +8,7 @@ To get a list of commands, run:
 
 `sudo zerotier-cli help`
 
-If the daemon is running, this should print something like:
-
-    200 help help
-    200 help info
-    200 help listpeers
-    200 help listnetworks
-    200 help join <network ID>
-    200 help leave <network ID>
+This will print a list of command line switches and commands.
 
 Commands are:
 
