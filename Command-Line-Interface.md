@@ -17,7 +17,6 @@ If the daemon is running, this should print something like:
     200 help join <network ID>
     200 help leave <network ID>
     200 help terminate [<reason>]
-    200 help updatecheck
 
 Commands are:
 
@@ -28,7 +27,8 @@ Commands are:
 * **join**: join a network by 16-digit network ID
 * **leave**: leave a network by 16-digit network ID
 * **terminate**: cause the daemon to terminate (may be automatically restarted on some systems)
-* **updatecheck**: check for updates now (if this is an official build with software updates compiled in)
+
+If a path such as **/status** or **/network** is specified instead of a command, that path is fetched from the API and the raw JSON result is printed. Raw JSON can also be shown with the **-J** option.
 
 # Join Earth
 
