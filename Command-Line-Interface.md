@@ -2,7 +2,7 @@
 
 The command line interface is installed as **zerotier-cli** on Macintosh, Linux, and BSD.
 
-On Windows systems the command line interface can be invoked using the **-q** option of the **zerotier-one_x86.exe** or **zerotier-one_x64.exe** binaries ("-q \<command\>" instead of just the command). These can be found in **C:\\ProgramData\\ZeroTier\\One**.
+On Windows systems the command line interface can be invoked from an administrator-privileged command prompt using the **-q** option of the **zerotier-one_x86.exe** or **zerotier-one_x64.exe** binaries ("-q \<command\>" instead of just the command). These can be found in **C:\\ProgramData\\ZeroTier\\One**.
 
 To get a list of commands, run:
 
