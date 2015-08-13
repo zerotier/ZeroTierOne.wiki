@@ -16,7 +16,6 @@ If the daemon is running, this should print something like:
     200 help listnetworks
     200 help join <network ID>
     200 help leave <network ID>
-    200 help terminate [<reason>]
 
 Commands are:
 
