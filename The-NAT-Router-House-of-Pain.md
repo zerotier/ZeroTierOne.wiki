@@ -3,7 +3,6 @@
 This page is used to track workarounds and weird hacks that have been added to the ZeroTier code base to deal with broken, restrictive, or otherwise sketchy NATs, routers, firewalls, and other network hardware.
 
 ## Confirmed Cases
-***
 
 ### Crappy apartment NAT ignores zero-byte keepalives
 
@@ -21,8 +20,9 @@ Ubiquiti Networks Edge Router Lite (ERLite-3, firmware 1.6.0) appears to have at
 
 **2015-09-23 1.0.6-dev**: OneService now creates a second random UDP socket if UPnP/NAT-PMP port mapping is enabled and uses this socket for that purpose, leaving the regular port for normal non-mapped operation. Thus uPnP/NAT-PMP will not map to the same port as normal traffic.
 
-## Unconfirmed Reports
 ***
+
+## Unconfirmed Reports
 
 ### Multiple devices using same port
 
