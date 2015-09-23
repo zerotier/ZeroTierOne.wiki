@@ -4,13 +4,13 @@ This page is used to track workarounds and weird hacks that have been added to t
 
 ***
 
-### Mystery NAT #1 -- ignores zero-byte UDP keepalives
+### Crappy apartment NAT ignores zero-byte keepalives
 
 Apparently some NATs ignore zero-byte UDP packet keepalives. The customer in question reported a NAT (unknown brand) at their apartment complex with a 60 second UDP timeout that ignored zero-byte keepalive packets.
 
 [2015-09-22 1.0.6-dev]: Changed NAT keepalives to carry a randomized four-byte junk payload as a workaround for this. Also fixed a timing bug that caused them to go out a bit less frequently than intended.
 
-### Ubiquiti Edge
+### Ubiquiti Edge uPnP port conflict bug
 
 Ubiquiti Networks Edge Router Lite (ERLite-3, firmware 1.6.0) appears to have at least one and possibly two bugs:
 
