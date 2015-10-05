@@ -8,6 +8,10 @@
 
 4. `sudo zerotier-cli info` to see if it's running. If not, try `service zerotier-one start`.
 
+# FreeBSD install instructions
+
+1. Use `pkg install zerotier`.
+
 # Using ZeroTier One on Linux
 
 See the [command line interface guide](Command-Line-Interface).
