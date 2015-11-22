@@ -20,6 +20,12 @@ Ubiquiti Networks Edge Router Lite (ERLite-3, firmware 1.6.0) appears to have at
 
 **2015-09-23 1.0.6-dev**: OneService now creates a second random UDP socket if UPnP/NAT-PMP port mapping is enabled and uses this socket for that purpose, leaving the regular port for normal non-mapped operation. Thus uPnP/NAT-PMP will not map to the same port as normal traffic.
 
+### uPnP port reservation fails unless lease time is zero ("forever")
+
+UPnP is a terrible, awful, evil, disgusting protocol that sort of looks like what you'd get if you printed out and at a bunch of XML and then induced vomiting several hours later. One of its apparently failure modes is that a non-trivial proportion of routers ignore port assignments that are not "forever," and interpret this in various ways: actual forever, random forgetfulness, or some hard-coded expiration time.
+
+As a result ZeroTier now (as of 1.1.0) uses a deterministic port for uPnP and reserves it "forever," since this is the only way that works reliably.
+
 ***
 
 ## Unconfirmed Reports
