@@ -29,3 +29,7 @@ Ubiquiti Networks Edge Router Lite (ERLite-3, firmware 1.6.0) appears to have at
 I've heard casual reports of crap NATs that choke if more than one device behind them is trying to talk UDP from the same local port (e.g. multiple ZeroTier nodes all using 9993). So far I can't confirm or find a confirmed test case for this.
 
 In any case it is now possible to launch with -p0 to force ZeroTier One to pick a random port on startup. Might ship this way for some IoT applications, but server/infrastructure users will probably want a predictable port so will keep 9993 as default for now.
+
+### Broken routers that blacklist ports *forever* on failed NAT-t
+
+We have at least one report of this. The only conceivable workaround is uPnP or relaying. In practice this also means that the number of usable UDP ports these routers offer will shrink over time even due to normal packet loss and other edge case conditions, causing DNS and other UDP protocols to break and require a router reset. There's only so much we can do to support total broke-etude.
