@@ -39,3 +39,7 @@ In any case it is now possible to launch with -p0 to force ZeroTier One to pick 
 ### Broken routers that blacklist ports *forever* on failed NAT-t
 
 We have at least one report of this. The only conceivable workaround is uPnP or relaying. In practice this also means that the number of usable UDP ports these routers offer will shrink over time even due to normal packet loss and other edge case conditions, causing DNS and other UDP protocols to break and require a router reset. There's only so much we can do to support total broke-etude.
+
+### FIFO and random port expiration behavior
+
+See issue #296 -- https://github.com/zerotier/ZeroTierOne/issues/296
