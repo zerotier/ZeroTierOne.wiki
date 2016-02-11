@@ -26,15 +26,15 @@ UPnP is a terrible, awful, evil, disgusting protocol that sort of looks like wha
 
 As a result ZeroTier now (as of 1.1.0) uses a deterministic port for uPnP and reserves it "forever," since this is the only way that works reliably.
 
+### Multiple devices using same port
+
+This one got escalated from unconfirmed. Apparently some NATs including *possibly* Airport Extreme choke if more than one device behind them is using the same local port. Since ZT uses 9993 by default, this means more than one ZT device behind the NAT makes it do strange things.
+
+You can launch with -p to pick a different port, but it's nice to have a default. But it's also nice if things work by default. This is ugly and nasty and evil and bears more investigation.
+
 ***
 
 ## Unconfirmed Reports
-
-### Multiple devices using same port
-
-I've heard casual reports of crap NATs that choke if more than one device behind them is trying to talk UDP from the same local port (e.g. multiple ZeroTier nodes all using 9993). So far I can't confirm or find a confirmed test case for this.
-
-In any case it is now possible to launch with -p0 to force ZeroTier One to pick a random port on startup. Might ship this way for some IoT applications, but server/infrastructure users will probably want a predictable port so will keep 9993 as default for now.
 
 ### Broken routers that blacklist ports *forever* on failed NAT-t
 
