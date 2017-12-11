@@ -3,3 +3,4 @@ This wiki hosts technical documents, FAQs, and HOWTOs, especially for power user
 * [Unix-Like OS Users Guide](Unix-Like-OS-Users'-Guide)
 * [Command Line Interface](Command-Line-Interface)
 * [Apps for Virtual LANs](AppsForVirtualLANs)
+* [Common CLI commands](TLDR-zerotier-cli)
