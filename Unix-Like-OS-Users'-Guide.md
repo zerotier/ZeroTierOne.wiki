@@ -33,3 +33,5 @@ See the [command line interface guide](Command-Line-Interface).
 * The installer is a self-unpacking shell script and requires **/bin/bash** and the standard set of shell scripting utilities such as **test**, **cut**, etc. If these are missing installation may fail.
 
 * If you have anything other than x86 or x64 architecture you will have to build from source.
+
+* If your device makes use of `connman` to manage network, ensure that `NetworkInterfaceBlacklist` includes the `zt` networks to avoid address management conflicts between the daemons
