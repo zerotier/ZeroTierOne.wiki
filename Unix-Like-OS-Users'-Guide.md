@@ -35,3 +35,5 @@ See the [command line interface guide](Command-Line-Interface).
 * If you have anything other than x86 or x64 architecture you will have to build from source.
 
 * If your device makes use of `connman` to manage network, ensure that `NetworkInterfaceBlacklist` includes the `zt` networks to avoid address management conflicts between the daemons
+
+* If your device makes use of `systemd-networkd` to manage network, ensure that the networks are not [managed by them](https://github.com/zerotier/ZeroTierOne/issues/809#issuecomment-450458259) to avoid two daemons managing the same network interface
